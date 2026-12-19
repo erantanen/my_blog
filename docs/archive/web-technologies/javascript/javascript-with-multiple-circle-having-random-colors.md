@@ -23,7 +23,7 @@ A note on the number
 it is a mathematical sum of the 24-bit color scheme.
 
 [Random
-  Colors](../code_snips/f_circle_random_colors.htm)
+  Colors](../../code_snips/f_circle_random_colors.htm)
   
 ```javascript
 function myCircle(x,y,r){  

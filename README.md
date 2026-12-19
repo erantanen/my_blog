@@ -37,8 +37,8 @@ uvicorn site_server:app --host 127.0.0.1 --port 8000
 
 ## Wiki Structure
 
-- `docs/prompts/` — Prompt engineering patterns & system prompts
-- `docs/models/` — Local & API model notes and benchmarks
+- `docs/llm/prompts/` — Prompt engineering patterns & system prompts
+- `docs/llm/models/` — Local & API model notes and benchmarks
 - `docs/workflows/` — RAG, agentic workflows, and IDE integrations
 - `docs/archive/` — Historical posts migrated from the original Pelican site
 - `theme_overrides/` — ReadTheDocs sidebar customization (including GitHub link)

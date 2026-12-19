@@ -15,7 +15,7 @@ along with a radius.
 
 So the call to the function myCircle is at 100(x) 100(y) with a
 radius(50). You can play with the 
-[Single Circle](../code_snips/f_circle.htm) , its not very
+[Single Circle](../../code_snips/f_circle.htm) , its not very
 exciting.
 
 ` var c=document.getElementById("myCanvas"); var ctx=c.getContext("2d");`
@@ -56,6 +56,6 @@ for(var incr=0; incr< 50; incr+=3){
 
 As you can see we have added Math.random to both the x and y, then
   call the function.
-Try it [Random   Circles](../code_snips/f_circle_random.htm)
+Try it [Random   Circles](../../code_snips/f_circle_random.htm)
 Hmm, still pretty blah. We will stop there ... but the next will show?
   random colors? And maybe a better use of the canvas area.

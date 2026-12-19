@@ -40,8 +40,8 @@ class SiteBuildTests(unittest.TestCase):
 
             self.assertTrue((site_path / "index.html").is_file())
             self.assertTrue((site_path / "search" / "search_index.json").is_file())
-            self.assertTrue((site_path / "prompts" / "index.html").is_file())
-            self.assertTrue((site_path / "models" / "index.html").is_file())
+            self.assertTrue((site_path / "llm" / "prompts" / "index.html").is_file())
+            self.assertTrue((site_path / "llm" / "models" / "index.html").is_file())
             self.assertTrue((site_path / "workflows" / "index.html").is_file())
             self.assertTrue((site_path / "archive" / "AdminStuff" / "about" / "index.html").is_file())
 
@@ -86,8 +86,8 @@ class SiteBuildTests(unittest.TestCase):
                 base_url = f"http://127.0.0.1:{port}"
                 for route, expected_bytes in (
                     ("/", b"Nyble a Day"),
-                    ("/prompts/", b"Prompts"),
-                    ("/models/", b"Models"),
+                    ("/llm/prompts/", b"Prompts"),
+                    ("/llm/models/", b"Models"),
                     ("/workflows/", b"Workflows"),
                     ("/archive/AdminStuff/about/", b"The Inception"),
                     ("/search/search_index.json", b"docs"),

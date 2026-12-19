@@ -14,6 +14,12 @@ TEMPLATE_PATH = PROJECT_ROOT / "templates" / "article.md"
 DOCS_DIR = PROJECT_ROOT / "docs"
 DEFAULT_AUTHOR = "Ed Rantanen"
 CATEGORIES = ("prompts", "models", "workflows", "archive")
+CATEGORY_DIRS = {
+    "prompts": DOCS_DIR / "llm" / "prompts",
+    "models": DOCS_DIR / "llm" / "models",
+    "workflows": DOCS_DIR / "workflows",
+    "archive": DOCS_DIR / "archive",
+}
 
 
 def slugify(text: str) -> str:
@@ -35,7 +41,7 @@ def create_article(
         raise FileNotFoundError(f"Template not found: {TEMPLATE_PATH}")
 
     clean_slug = slugify(slug or title)
-    target_dir = DOCS_DIR / category
+    target_dir = CATEGORY_DIRS.get(category, DOCS_DIR / category)
     target_dir.mkdir(parents=True, exist_ok=True)
     target_file = target_dir / f"{clean_slug}.md"
 

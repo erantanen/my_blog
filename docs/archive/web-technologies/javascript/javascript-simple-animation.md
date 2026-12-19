@@ -12,7 +12,7 @@ Okay, everybody loves animation here is a simple ball moving in a
   diagonal pattern across the canvas. Using some simple addition a quick
   mod to x & y co-ordinates can be made.
 
- [circle animation](../code_snips/an_circle_simple.htm)
+ [circle animation](../../code_snips/an_circle_simple.htm)
 
 `  dx += 10;   dy += 10;`
 
@@ -27,7 +27,7 @@ you will see a significant difference. Now that the myCircle is a
 function it can be re-used, the same for clear and init.
 
 Now lets make it a bit more complicated!
-[2 rectangles  animated](../code_snips/an_rec_simple.htm)
+[2 rectangles  animated](../../code_snips/an_rec_simple.htm)
   
   
   
