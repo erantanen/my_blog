@@ -42,8 +42,19 @@ uvicorn site_server:app --host 127.0.0.1 --port 8000
 - `docs/workflows/` — RAG, agentic workflows, and IDE integrations
 - `docs/archive/` — Historical posts migrated from the original Pelican site
 - `theme_overrides/` — ReadTheDocs sidebar customization (including GitHub link)
+- `templates/article.md` — Reusable Markdown article template
 
 Generated output goes to `site/` (gitignored). Do not edit generated HTML directly.
+
+## Creating a New Article
+
+Use `new_post.py` to scaffold a dated Markdown article from `templates/article.md` into `docs/<category>/`:
+
+```bash
+python new_post.py "Prompt Caching Patterns" --category prompts --tags "llm, caching"
+```
+
+Supported `--category` values: `prompts` (default), `models`, `workflows`, `archive`. Run `python new_post.py --help` for all options, or copy `templates/article.md` manually.
 
 ## Deployment (Register4Less FTP)
 
