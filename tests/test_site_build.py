@@ -43,7 +43,7 @@ class SiteBuildTests(unittest.TestCase):
             self.assertTrue((site_path / "prompts" / "index.html").is_file())
             self.assertTrue((site_path / "models" / "index.html").is_file())
             self.assertTrue((site_path / "workflows" / "index.html").is_file())
-            self.assertTrue((site_path / "archive" / "index.html").is_file())
+            self.assertTrue((site_path / "archive" / "AdminStuff" / "about" / "index.html").is_file())
 
             total_bytes = sum(
                 p.stat().st_size for p in site_path.rglob("*") if p.is_file()
@@ -89,7 +89,7 @@ class SiteBuildTests(unittest.TestCase):
                     ("/prompts/", b"Prompts"),
                     ("/models/", b"Models"),
                     ("/workflows/", b"Workflows"),
-                    ("/archive/", b"Pelican Archive"),
+                    ("/archive/AdminStuff/about/", b"The Inception"),
                     ("/search/search_index.json", b"docs"),
                 ):
                     with urllib.request.urlopen(base_url + route, timeout=5) as resp:

@@ -7,7 +7,7 @@ Welcome to my personal LLM engineering wiki and knowledge base. This site replac
 - **[Prompts](prompts/index.md)** — Prompt engineering patterns, system prompt templates, and few-shot structures.
 - **[Models](models/index.md)** — Notes, benchmarks, and quantization/context trade-offs for local and API models.
 - **[Workflows](workflows/index.md)** — RAG pipelines, agentic workflows, and VS Code / IDE integrations.
-- **[Archive](archive/index.md)** — Historical posts migrated from the original Pelican site.
+- **[Archive](archive/AdminStuff/about.md)** — Historical posts migrated from the original Pelican site.
 
 ## Architecture Overview
 

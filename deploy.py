@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import ftplib
 import os
 import subprocess
@@ -87,7 +88,98 @@ def upload_directory(ftp: ftplib.FTP, local_dir: Path, remote_base: str) -> int:
     return uploaded
 
 
+PROTECTED_REMOTE_NAMES = {".", "..", "cgi-bin"}
+
+
+def _list_remote_entries(ftp: ftplib.FTP, remote_dir: str) -> list[tuple[str, bool]]:
+    """Return list of (name, is_dir) in remote_dir using MLSD with NLST fallback."""
+    ftp.cwd(remote_dir)
+    try:
+        entries = []
+        for name, facts in ftp.mlsd():
+            if name in PROTECTED_REMOTE_NAMES or name.startswith("."):
+                continue
+            entries.append((name, facts.get("type") == "dir"))
+        return entries
+    except ftplib.error_perm:
+        entries = []
+        for name in ftp.nlst():
+            base = name.rsplit("/", 1)[-1]
+            if base in PROTECTED_REMOTE_NAMES or base.startswith("."):
+                continue
+            is_dir = False
+            try:
+                ftp.cwd(f"{remote_dir.rstrip('/')}/{base}" if remote_dir != "/" else f"/{base}")
+                is_dir = True
+                ftp.cwd(remote_dir)
+            except ftplib.error_perm:
+                pass
+            entries.append((base, is_dir))
+        return entries
+
+
+def clean_remote_stale(
+    ftp: ftplib.FTP,
+    remote_base: str,
+    local_dir: Path,
+) -> tuple[int, int]:
+    """Delete remote files and empty directories not present in local_dir."""
+    expected_files = {
+        p.relative_to(local_dir).as_posix()
+        for p in local_dir.rglob("*")
+        if p.is_file()
+    }
+    expected_dirs = {
+        parent.as_posix()
+        for rel in expected_files
+        for parent in Path(rel).parents
+        if str(parent) != "."
+    }
+
+    deleted_files = 0
+    deleted_dirs = 0
+    base = remote_base.rstrip("/") or "/"
+
+    def walk_and_prune(rel_prefix: str) -> None:
+        nonlocal deleted_files, deleted_dirs
+        cur_remote = (
+            f"{'' if base == '/' else base}/{rel_prefix}"
+            if rel_prefix
+            else base
+        )
+        for name, is_dir in _list_remote_entries(ftp, cur_remote):
+            rel = f"{rel_prefix}/{name}" if rel_prefix else name
+            remote_item = f"{'' if base == '/' else base}/{rel}"
+            if is_dir:
+                walk_and_prune(rel)
+                if rel not in expected_dirs:
+                    try:
+                        ftp.cwd(cur_remote)
+                        ftp.rmd(name)
+                        deleted_dirs += 1
+                    except ftplib.error_perm:
+                        pass
+            else:
+                if rel not in expected_files:
+                    ftp.cwd(cur_remote)
+                    ftp.delete(name)
+                    deleted_files += 1
+
+    walk_and_prune("")
+    return deleted_files, deleted_dirs
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build MkDocs site, check 9.5 MB limit, and deploy via FTP/FTPS."
+    )
+    parser.add_argument(
+        "--clean-remote",
+        action="store_true",
+        help="Remove remote files and directories not present in the new site/ build.",
+    )
+    args = parser.parse_args()
+
     load_dotenv(ENV_FILE)
     required_vars = ("FTP_HOST", "FTP_USER", "FTP_PASS", "FTP_REMOTE_DIR")
     missing = [var for var in required_vars if not os.environ.get(var)]
@@ -110,6 +202,11 @@ def main() -> int:
         ftp.login(user=user, passwd=password)
         if isinstance(ftp, ftplib.FTP_TLS):
             ftp.prot_p()
+        if args.clean_remote:
+            removed_files, removed_dirs = clean_remote_stale(ftp, remote_dir, SITE_DIR)
+            print(
+                f"Remote cleanup: removed {removed_files} stale files and {removed_dirs} empty directories."
+            )
         count = upload_directory(ftp, SITE_DIR, remote_dir)
 
     print(f"Deployment complete: uploaded {count} files to {remote_dir}.")

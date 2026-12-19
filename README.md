@@ -66,4 +66,10 @@ For local deployments, store these in a gitignored `.env` file in `my_blog/` and
 python deploy.py
 ```
 
+To also remove stale remote files/directories not in the current `site/` build (e.g., old Pelican pages):
+
+```bash
+python deploy.py --clean-remote
+```
+
 A GitHub Actions workflow is also included at `.github/workflows/deploy.yml` for automated builds on push to `master` if repository secrets are configured.
