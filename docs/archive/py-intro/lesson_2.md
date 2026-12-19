@@ -12,7 +12,48 @@ status: published
 pound sign
 3 back ticks
 example of comments:
- [example: comments](../code_snips/comment.py)
+ **example: comments** (`comment.py`)
+
+??? example "comment.py"
+    ```python
+    #! /usr/bin/env python
+
+    '''
+
+    Reason for being? 
+
+    hello world ? doc util
+
+    some gobbledygook
+
+    Author:? 
+    Date:?
+
+
+    '''
+
+    # single line
+
+    blah = "ich ich ichy do?"  # after comement
+
+
+
+
+
+    def usage():
+        print(__doc__)
+
+
+    def main():
+        # print usage?
+        usage()
+
+        print(blah)
+
+
+    if __name__ == "__main__":
+        main()
+    ```
 
 ### variables
 
@@ -48,7 +89,30 @@ truth values true and false, usually denoted 1 and 0 respectively.`
 from [Boolean algebra wiki](https://en.wikipedia.org/wiki/Boolean_algebra)
 for [Python specific Boolean](https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_2.6/Boolean_Expressions)
 
- Test code of boolean logic [boolean prints](../code_snips/boolean_test.py)
+ Test code of boolean logic **boolean prints** (`boolean_test.py`)
+
+??? example "boolean_test.py"
+    ```python
+    #! /usr/bin/env python
+
+
+    # from https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_2.6/Boolean_Expressions
+
+    a = 6
+    b = 7
+    c = 42
+
+    print(1, a == 6)
+    print(2, a == 7)
+    print(3, a == 6 and b == 7)
+    print(4, a == 7 and b == 7)
+    print(5, not a == 7 and b == 7)
+    print(6, a == 7 or b == 7)
+    print(7, a == 7 or b == 6)
+    print(8, (not a == 7 and b == 6))
+
+    print(9, not a == 7 or not b == 6)
+    ```
 
 As we look at dynamic code, variables are not static so the information we set has to be evaluated.
 

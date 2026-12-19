@@ -74,7 +74,29 @@ I put an error in the code do you see it?
 Hint "write" only utilizes string type unless its called out.
 How would we fix this?
 
- [example: a quick fix?](../code_snips/file_open.py)
+ **example: a quick fix?** (`file_open.py`)
+
+??? example "file_open.py"
+    ```python
+    #! /usr/bin/env python
+
+
+    """
+    example showing how to open a file and what to do with non strings
+
+
+    """
+
+
+
+
+    with open("blah.txt", "w") as FH:
+        FH.write("Space… the final frontier.")
+
+        for elm in range(10):
+            #elm has been cast to a string
+            FH.write(str(elm) + "\n")
+    ```
 
 Now reading and appending are similar to writing, but we change out the "w" with an "r" or "a" now if we want to
 read something it will have to be captured by a variable.
