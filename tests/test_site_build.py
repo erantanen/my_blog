@@ -1,64 +1,36 @@
-import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
+import urllib.request
 from pathlib import Path
 
+import uvicorn
+
+from site_server import create_app
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+MAX_SITE_BYTES = int(9.5 * 1024 * 1024)
+TEST_PORT = 8000
 
 
 class SiteBuildTests(unittest.TestCase):
-    def test_build_preserves_legacy_urls_and_renders_markdown_wiki_notes(self):
+    def test_mkdocs_build_size_and_uvicorn_serving(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
-            temporary_path = Path(temporary_directory)
-            content_path = temporary_path / "content"
-            output_path = temporary_path / "output"
-
-            legacy_article = content_path / "raylib" / "raylib_01.rst"
-            legacy_article.parent.mkdir(parents=True)
-            shutil.copy2(
-                REPO_ROOT / "content" / "raylib" / "raylib_01.rst",
-                legacy_article,
-            )
-
-            extra_path = content_path / "extra"
-            extra_path.mkdir()
-            shutil.copy2(
-                REPO_ROOT / "content" / "extra" / "llms.txt",
-                extra_path / "llms.txt",
-            )
-
-            wiki_note = content_path / "wiki" / "test-note.md"
-            wiki_note.parent.mkdir()
-            wiki_note.write_text(
-                """Title: Markdown wiki test
-Date: 2020-01-01 12:00
-Author: Ed Rantanen
-Category: wiki
-Slug: markdown-wiki-test
-Status: published
-
-A wiki link: [[raylib_01]].
-
-```python
-print("markdown")
-```
-""",
-                encoding="utf-8",
-            )
+            site_path = Path(temporary_directory) / "site"
 
             subprocess.run(
                 [
                     sys.executable,
                     "-m",
-                    "pelican",
-                    str(content_path),
-                    "-o",
-                    str(output_path),
-                    "-s",
-                    str(REPO_ROOT / "pelicanconf.py"),
+                    "mkdocs",
+                    "build",
+                    "--clean",
+                    "-d",
+                    str(site_path),
                 ],
                 cwd=REPO_ROOT,
                 check=True,
@@ -66,14 +38,69 @@ print("markdown")
                 text=True,
             )
 
-            self.assertTrue((output_path / "raylib_01.html").is_file())
-            self.assertTrue((output_path / "llms.txt").is_file())
+            self.assertTrue((site_path / "index.html").is_file())
+            self.assertTrue((site_path / "search" / "search_index.json").is_file())
+            self.assertTrue((site_path / "prompts" / "index.html").is_file())
+            self.assertTrue((site_path / "models" / "index.html").is_file())
+            self.assertTrue((site_path / "workflows" / "index.html").is_file())
+            self.assertTrue((site_path / "archive" / "index.html").is_file())
 
-            rendered_note = (output_path / "markdown-wiki-test.html").read_text(
-                encoding="utf-8"
+            total_bytes = sum(
+                p.stat().st_size for p in site_path.rglob("*") if p.is_file()
             )
-            self.assertIn('href="/raylib_01.html"', rendered_note)
-            self.assertIn('class="codehilite"', rendered_note)
+            self.assertLess(
+                total_bytes,
+                MAX_SITE_BYTES,
+                f"Built site ({total_bytes} bytes) exceeds 9.5 MB limit",
+            )
+
+            with socket.socket() as probe:
+                try:
+                    probe.bind(("127.0.0.1", TEST_PORT))
+                    port = TEST_PORT
+                except OSError:
+                    probe.bind(("127.0.0.1", 0))
+                    port = probe.getsockname()[1]
+
+            server = uvicorn.Server(
+                uvicorn.Config(
+                    create_app(site_path),
+                    host="127.0.0.1",
+                    port=port,
+                    log_level="error",
+                    ws="none",
+                )
+            )
+            server_thread = threading.Thread(target=server.run, daemon=True)
+            server_thread.start()
+
+            try:
+                deadline = time.monotonic() + 10
+                while not server.started and server_thread.is_alive():
+                    if time.monotonic() >= deadline:
+                        self.fail("Uvicorn did not start within 10 seconds")
+                    time.sleep(0.01)
+
+                self.assertTrue(server.started, "Uvicorn failed to start")
+
+                base_url = f"http://127.0.0.1:{port}"
+                for route, expected_bytes in (
+                    ("/", b"Nyble a Day"),
+                    ("/prompts/", b"Prompts"),
+                    ("/models/", b"Models"),
+                    ("/workflows/", b"Workflows"),
+                    ("/archive/", b"Pelican Archive"),
+                    ("/search/search_index.json", b"docs"),
+                ):
+                    with urllib.request.urlopen(base_url + route, timeout=5) as resp:
+                        self.assertEqual(resp.status, 200, f"Failed on {route}")
+                        body = resp.read()
+                        self.assertIn(expected_bytes, body, f"Missing content on {route}")
+            finally:
+                server.should_exit = True
+                server_thread.join(timeout=5)
+
+            self.assertFalse(server_thread.is_alive(), "Uvicorn did not stop")
 
 
 if __name__ == "__main__":

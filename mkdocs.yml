@@ -1,0 +1,31 @@
+site_name: Nyble a Day
+site_author: Ed Rantanen
+
+use_directory_urls: true
+
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.instant
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+extra:
+  generator: false

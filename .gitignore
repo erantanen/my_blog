@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+
+# Local secrets
+.env
+
+# MkDocs build output
+site/
+
+# Temporary Pelican backup
+_pelican_backup/
+
+# Python cache
+__pycache__/
+
+# OS & editor files
+.DS_Store
+.idea/
+
+# PID files
+*.pid

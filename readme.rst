@@ -20,9 +20,23 @@ Run a local development server with::
 Tests
 =====
 
-Run the isolated Pelican build smoke test with::
+Install test dependencies and run the Pelican build and local Uvicorn HTTP test
+with::
 
+    python -m pip install -r requirements-test.txt
     python -m unittest discover -s tests -v
+
+The test builds into a temporary directory, starts Uvicorn on localhost, checks
+the generated pages over HTTP, and shuts the server down.
+
+For interactive local browsing, build the site and run::
+
+    python -m pelican content -o output -s pelicanconf.py
+    uvicorn site_server:app --host 127.0.0.1 --port 8000
+
+Or use ``make serve-uvicorn`` to build and serve it in one step. The server
+serves ``output/`` by default; set ``PELICAN_OUTPUT_DIR`` to serve another
+build directory.
 
 Content
 -------
