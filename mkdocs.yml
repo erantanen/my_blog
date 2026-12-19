@@ -4,12 +4,8 @@ site_author: Ed Rantanen
 use_directory_urls: true
 
 theme:
-  name: material
-  font: false
-  features:
-    - navigation.tabs
-    - navigation.instant
-    - content.code.copy
+  name: readthedocs
+  custom_dir: theme_overrides
 
 plugins:
   - search
