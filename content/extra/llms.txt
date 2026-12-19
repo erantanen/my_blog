@@ -1,0 +1,19 @@
+# Nyble a Day
+
+> Technical notes, experiments, and learning resources by Ed Rantanen.
+
+This site is generated with Pelican. The source repository contains the
+canonical content; existing articles are in reStructuredText and new wiki notes
+are authored in Markdown.
+
+## Site
+
+- [Home](https://www.pseudopoint.net/)
+- [Archives](https://www.pseudopoint.net/archives.html)
+- [Categories](https://www.pseudopoint.net/categories.html)
+- [About](https://www.pseudopoint.net/about.html)
+
+## Source and authoring
+
+- [Source repository](https://github.com/erantanen/my_blog)
+- [Markdown wiki authoring guide](https://github.com/erantanen/my_blog/blob/master/WIKI.md)

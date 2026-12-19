@@ -1,16 +1,35 @@
-=======
-my_blog
-=======
+==========
+Nyble a Day
+==========
 
+This repository contains the Pelican source for `pseudopoint.net
+<https://www.pseudopoint.net>`_.
 
-.. contents::
+Build
+=====
 
-Some general notes and how-to's
+Install the dependencies and generate the site::
 
-Along with an intro to python
-    (about a week long class)
+    python -m pip install -r requirements.txt
+    pelican content -o output -s pelicanconf.py
 
+Run a local development server with::
 
+    pelican --listen --autoreload content -o output -s pelicanconf.py
 
+Tests
+=====
 
-A work in progress.
+Run the isolated Pelican build smoke test with::
+
+    python -m unittest discover -s tests -v
+
+Content
+-------
+
+The existing archive is written in reStructuredText and should retain its
+current slugs and public URLs. New interconnected notes can be written in
+Markdown under ``content/wiki/``. See ``WIKI.md`` for metadata, linking, and
+publishing conventions.
+
+Generated files go to ``output/``. Do not edit generated pages directly.

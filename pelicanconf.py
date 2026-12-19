@@ -26,9 +26,19 @@ STATIC_PATHS = [
 EXTRA_PATH_METADATA = {
     'extra/robots.txt': {'path': 'robots.txt'},
     'extra/favicon.ico': {'path': 'favicon.ico'},
-    'extra/favicon.png': {'path': 'favicon.png'}
+    'extra/favicon.png': {'path': 'favicon.png'},
+    'extra/llms.txt': {'path': 'llms.txt'}
 }
 
+# Markdown is the preferred format for new wiki notes. Existing reStructuredText
+# articles continue to use their current URLs.
+MARKDOWN = {
+    'extensions': ['extra', 'codehilite', 'toc', 'wikilinks'],
+    'extension_configs': {
+        'toc': {'permalink': True},
+        'wikilinks': {'base_url': '/', 'end_url': '.html'}
+    }
+}
 
 
 
