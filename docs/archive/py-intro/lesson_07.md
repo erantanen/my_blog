@@ -44,6 +44,6 @@ Lets try the above code out in pycharm.
 
 Extending the code to be more dynamic/flexible and useful.
 
-[Moving forward to Lesson 8](lesson_8.md)
+[Moving forward to Lesson 8](lesson_08.md)
 
-[Moving back to Lesson 6](lesson_6.md)
+[Moving back to Lesson 6](lesson_06.md)

@@ -129,6 +129,6 @@ we might have statements looking for something less than 4 but if it is equal do
       else:
           print("greater than 4")
 
-[Moving forward to Lesson 3](lesson_3.md)
+[Moving forward to Lesson 3](lesson_03.md)
 
-[Moving back to Lesson 1](lesson_1.md)
+[Moving back to Lesson 1](lesson_01.md)

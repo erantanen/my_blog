@@ -157,6 +157,6 @@ languages look at [my fizzbuzz page](http://pseudopoint.net/the-buzz-of-fizz-cod
 Also if you want to fork my code or add to it on [GitHub](https://github.com/erantanen/fizzbuzz) go forth
 and do great things
 
-[Moving forward to Lesson 6](lesson_6.md)
+[Moving forward to Lesson 6](lesson_06.md)
 
-[Moving back to Lesson 4](lesson_4.md)
+[Moving back to Lesson 4](lesson_04.md)

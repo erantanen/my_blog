@@ -112,6 +112,6 @@ Also can this program be made better?
         main()
     ```
 
-[Moving forward to Lesson 7](lesson_7.md)
+[Moving forward to Lesson 7](lesson_07.md)
 
-[Moving back to Lesson 5](lesson_5.md)
+[Moving back to Lesson 5](lesson_05.md)

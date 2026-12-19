@@ -16,4 +16,4 @@ If we take a pro-active approach to this we can test a con
 
 [Moving forward to Lesson 10](lesson_10.md)
 
-[Moving back to Lesson 8](lesson_8.md)
+[Moving back to Lesson 8](lesson_08.md)

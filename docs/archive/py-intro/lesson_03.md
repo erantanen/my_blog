@@ -111,6 +111,6 @@ Once we have the variable file_input with some data what should we do with it no
 
 Test this out with the python shell!
 
-[Moving forward to Lesson 4](lesson_4.md)
+[Moving forward to Lesson 4](lesson_04.md)
 
-[Moving back to Lesson 2](lesson_2.md)
+[Moving back to Lesson 2](lesson_02.md)

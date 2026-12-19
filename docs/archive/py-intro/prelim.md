@@ -69,4 +69,4 @@ A Repository
 A Project area
     https://projecteuler.net/
 
-[Moving on to    Lesson 1](lesson_1.md)
+[Moving on to    Lesson 1](lesson_01.md)

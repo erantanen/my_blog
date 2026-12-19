@@ -14,4 +14,4 @@ http://www.ybrikman.com/writing/2014/05/19/dont-learn-to-code-learn-to-think/
 
 *Lesson 11 — coming soon*
 
-[Moving back to Lesson 9](lesson_9.md)
+[Moving back to Lesson 9](lesson_09.md)

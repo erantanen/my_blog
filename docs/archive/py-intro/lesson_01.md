@@ -75,6 +75,6 @@ if blah != 5:
    print("ich")
 ```
 
-[Moving forward to Lesson 2](lesson_2.md)
+[Moving forward to Lesson 2](lesson_02.md)
 
 [Moving back to Prelim](prelim.md)

@@ -86,6 +86,6 @@ while(conn_godd == 0):
       print("keep running")
 ```
 
-[Moving forward to Lesson 5](lesson_5.md)
+[Moving forward to Lesson 5](lesson_05.md)
 
-[Moving back to Lesson 3](lesson_3.md)
+[Moving back to Lesson 3](lesson_03.md)

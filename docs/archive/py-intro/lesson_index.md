@@ -15,45 +15,45 @@ status: published
 
 =====
 
- [Lesson 1](lesson_1.md)
+ [Lesson 1](lesson_01.md)
         python shell and some math
 
 =====
 
- [Lesson 2](lesson_2.md)
+ [Lesson 2](lesson_02.md)
         comments and variables and intro data structures
 
 =====
 
- [Lesson 3](lesson_3.md)
+ [Lesson 3](lesson_03.md)
         strings and reading/writing to file
 
 =====
 
- [Lesson 4](lesson_4.md)
+ [Lesson 4](lesson_04.md)
         for loop and while statement
 
 =====
 
- [Lesson 5](lesson_5.md)
+ [Lesson 5](lesson_05.md)
         getopt and fizz buzz
 
 =====
 
- [Lesson 6](lesson_6.md)
+ [Lesson 6](lesson_06.md)
         functions and excel intro
 
 =====
 
- [Lesson 7](lesson_7.md)
+ [Lesson 7](lesson_07.md)
         newspaper and google
 
 =====
 
- [Toys](lesson_8.md)
+ [Toys](lesson_08.md)
         a couple of fun toys
 
 =====
 
- [Errors](lesson_9.md)
+ [Errors](lesson_09.md)
         Errors and how to handle them?

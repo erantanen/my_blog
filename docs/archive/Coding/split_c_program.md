@@ -8,4 +8,4 @@ status: published
 
 # Split a C program
 
-[Moving forward to Lesson 4](../py-intro/lesson_4.md)
+[Moving forward to Lesson 4](../py-intro/lesson_04.md)
