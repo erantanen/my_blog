@@ -10,10 +10,11 @@ status: published
 
 ### strings
 
-Python has some really interesting tools to work with strings
-    *strings*  are groups of letters and/or numbers
+Python has some really interesting tools to work with strings.
 
-```c
+*Strings* are groups of letters and/or numbers:
+
+```python
 blah = "Beam Me Up, Scotty"
 blah[0]
 blah[:3]
@@ -27,10 +28,10 @@ Doing a quick test what other variations can you see?
 
 When you have more than one string or word you want to put together then you cat (concatenation) them  like this.
 
-```c
+```python
 b = "hello"
 c = "world"
-result = b + C
+result = b + c
 
 result = "hello" + "world"
 ```
@@ -38,10 +39,10 @@ result = "hello" + "world"
 - You can not cat different types like str and int
 - Perform a cast on one or other
 
-```c
+```python
 b = 1
 c = " dog"
-result = str(b) + C
+result = str(b) + c
 
 result = str(1) + " dog\n"
 print(result)
@@ -52,11 +53,11 @@ print(result)
 
 The "\\" is called an escape character. What other escape sequences are there?
 
-=====
+---
 
 Now that we have a string how do we write that string to a file? Or how do we read from a file? Well ...
 
-```c
+```python
 FH = open("blah.txt", "w")
 FH.write("Space… the final frontier.")
 FH.close

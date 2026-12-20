@@ -57,26 +57,33 @@ example of comments:
 
 ### variables
 
+```python
 bag_full_of_candy = 5
 
 box = bag_full_of_candy * 5
 
-       x = 2
-       y = 4
+x = 2
+y = 4
+```
 
 ### data structures
 
-tuple : position =(x,y)
+- **tuple:** `position = (x, y)`
+- **list:**
 
-list  :
-       routes = []
-       routes.append(position)
+```python
+routes = []
+routes.append(position)
+```
 
 *Note:* Latitude is "0" at equator, "90" north pole / "-90" at south pole
 
-dictionary :
-            fisheries_area = {}
-            fisheries_area["cod"] = (x,y)
+- **dictionary:**
+
+```python
+fisheries_area = {}
+fisheries_area["cod"] = (x, y)
+```
 
 ### conditionals
 
@@ -122,12 +129,14 @@ if an incoming argument is 5.
 
 we might have statements looking for something less than 4 but if it is equal do something else.
 
-      if argument < 4:
-          print("less than 4")
-      elif argument == 4:
-          print("equals 4)
-      else:
-          print("greater than 4")
+```python
+if argument < 4:
+    print("less than 4")
+elif argument == 4:
+    print("equals 4")
+else:
+    print("greater than 4")
+```
 
 [Moving forward to Lesson 3](lesson_03.md)
 

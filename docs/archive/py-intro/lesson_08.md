@@ -21,7 +21,7 @@ enjoy!
    I was asked today about sin and cos .
    So a quick break down of these two ... [wiki page](https://en.wikipedia.org/wiki/Sine)
 
-=====
+---
 
 **the wave** (`vert_sin_moving_string.py`)
 
@@ -131,7 +131,7 @@ enjoy!
     stdout.write("\n")
     ```
 
-=====
+---
 
 [Moving forward to Lesson 9](lesson_09.md)
 

@@ -6,39 +6,38 @@ slug: lesson_1
 status: published
 ---
 
-# PY-Into 1
+# PY-Intro 1
 
 ### python
 
 Why use python?
 
-it's is open source
-it was created by Guido Van Rossum
-
-It has a ton of modules
-It was some crazy software built with it such as [blender](https://www.blender.org/)
-or [flask](http://flask.pocoo.org/)
-
-and for more background its wiki is @ [Python](https://en.wikipedia.org/wiki/Python_(programming_language))
+- It is open source
+- It was created by Guido Van Rossum
+- It has a ton of modules
+- It has some crazy software built with it such as [blender](https://www.blender.org/) or [flask](http://flask.pocoo.org/)
+- For more background its wiki is @ [Python](https://en.wikipedia.org/wiki/Python_(programming_language))
 
 ### python shell
 
-From a terminal windows type "`Python`"
+From a terminal window type `python`
 
-you should see >>>
+You should see `>>>`
 
-type print("hello world")
+Type `print("hello world")`
 
 *MATH TIME!*
 
-5 + 4
+5 + 4 <br>
 5 - 4
 
-a = 3
+a = 3 <br>
 b = 4
 
+```python
 c = a**2 + b**2
 print(c)
+```
 
 Modulo yields a remainder from the division of the first argument by the second.
 
@@ -47,23 +46,25 @@ Modulo yields a remainder from the division of the first argument by the second.
 
 What are the results when you run the code in python?
 
-=====
+---
 
+```python
 blah = 1.2
 
 newblah = blah * 4
-    Result of newblah?
+# Result of newblah?
 
 intblah = int(newblah)
-    Result of intblah?
+# Result of intblah?
+```
 
-=====
+---
 
 `unary vs binary vs ternary vs logic`
 
 We now have logic to worry about.
 
-```c
+```python
 blah = 5
 if blah = 5:
    print("ich")

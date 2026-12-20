@@ -9,14 +9,15 @@ status: published
 # PY-Prelim
 
 **Getting setup:**
-    A couple of things before we begin to code.
 
-Python
-    https://www.python.org/downloads
-A work area
-    https://www.jetbrains.com/pycharm/
+A couple of things before we begin to code:
 
-=====
+- **Python:** <https://www.python.org/downloads>
+- **A work area:** <https://www.jetbrains.com/pycharm/>
+
+Over time I have transitioned to VS Code and pulled in the extensions that work well for the environment I have for a specific project.
+
+---
 
 **Test:**
 
@@ -31,23 +32,17 @@ A work area
     ```python
     #! /usr/bin/env python
 
-
     #
     # a quick test script to see if python is working
     #
 
-
     print("Bonjour le monde")
-
-
-
 
     # example of printing with a varible
 
     # a single line with a new line char
     ich = "Space: the final frontier ... \n"
     print(ich)
-
 
 
     #a multi-line
@@ -57,16 +52,13 @@ A work area
 
     print(blah)
     ```
-    + Run example code. ("green triangle")
+- Run example code ("green triangle").
 
-=====
+---
 
 **Build accounts for:**
 
-A Repository
-    https://github.com/
+- **A Repository:** <https://github.com/>
+- **A Project area:** <https://projecteuler.net/>
 
-A Project area
-    https://projecteuler.net/
-
-[Moving on to    Lesson 1](lesson_01.md)
+[Moving on to Lesson 1](lesson_01.md)

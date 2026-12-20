@@ -15,9 +15,10 @@ A function, What is it?
 It is away to create re-usable code; something you might use more than once or away of
 creating blocks of code that are more easily read.
 
- As an example:
-        A Math function
-        A print statement
+As an example:
+
+- A Math function
+- A print statement
 
 From lesson 1 we saw `c = a**2 + b**2` its called Pythagorean Theorem but the original form was very limiting.
 How can we make it more usable?
